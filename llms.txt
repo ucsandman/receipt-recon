@@ -1,0 +1,25 @@
+# Receipt Recon
+
+Receipt Recon audits an expense report against its receipt PDFs. It runs entirely in the browser. Files never leave the user's computer: there is no server, no account, and a Content Security Policy blocks the page from making any outbound network connection.
+
+## Who it is for
+
+Internal auditors, controllers, and accounting staff at small and mid-size firms, plus the one finance person at a company too small to have a department. Anyone doing a monthly expense report audit of up to a few hundred rows, each with its own receipt PDF or photo.
+
+## What it does
+
+The user drops in a spreadsheet (expense report) and a folder of receipt PDFs or photos. Every row is matched to its support document. Receipts are read by a PDF text layer first, falling back to WebAssembly OCR (Tesseract) for image-only receipts; a receipt that cannot be read is flagged, never guessed at. Rows are checked against a fixed, editable ruleset covering missing or unreadable receipts, amount/date/vendor/currency mismatches, category limits, alcohol and personal-expense flags, duplicate receipts and duplicate charges, and split transactions. An optional budget sheet and an optional card statement can be reconciled against the report. The output is an Excel workbook with a summary, full audit detail, an exceptions list with reviewer decision columns, and a SHA-256 run hash so the same inputs always reproduce the same result.
+
+Sample data with 15 planted problems and an answer key are bundled, so the tool can be checked against a known result before trusting it on real data.
+
+## Pricing
+
+Free and open source (MIT license). No account, no signup, no API key.
+
+## Pages
+
+- https://receipt-recon.com/ - the tool itself (single page)
+
+## Source
+
+https://github.com/ucsandman/receipt-recon

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /docs/
+Disallow: /sample-data/
+Disallow: /tests/
+Disallow: /tools/
+Disallow: /vendor/
+
+Sitemap: https://receipt-recon.com/sitemap.xml
