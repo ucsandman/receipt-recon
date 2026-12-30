@@ -1,12 +1,20 @@
 # Receipt Recon
 
-**Audit an expense report against its receipt PDFs. In your browser. Nothing gets uploaded.**
+Match each line of an expense spreadsheet to its receipt PDF, check the amounts
+and policy rules, then export an Excel workbook with the evidence for review.
+The files stay in your browser.
 
-You drop in a spreadsheet and a folder of receipts. Every row gets matched to its
-support document, checked against policy, and you get an Excel workbook saying what
-is wrong, why, and which receipt proves it.
+**[Open Receipt Recon](https://receipt-recon.com/)** and choose **Try it with sample data**.
+The sample has **40 transactions and 15 planted problems** across 14 rows.
+TX-1014 has both a policy flag and a vendor mismatch. Compare the flagged rows
+with the [answer key](sample-data/EXPECTED-FINDINGS.md) before using your own files.
 
-**[Try it now →](https://receipt-recon.com/)** · no install, no signup, no API key
+To run locally, start `npm run serve` from a checkout with Node.js installed and open
+[localhost:8080](http://localhost:8080). No build or account required.
+
+Looking for recurring charges or price increases? Open a bank CSV separately in
+[Subscription X-Ray](https://github.com/ucsandman/subscription-xray).
+Both tools process files in the browser. They do not exchange your data.
 
 ![Results screen](docs/screenshots/02-results.png)
 
@@ -37,15 +45,11 @@ land at or near nothing. So the real questions are the other three:
 
 This tool is the answer that survives all three.
 
-## The part nobody says out loud
+## How the checks work
 
-**Auditing expenses is mostly not an AI problem.** Once you have the fields off a
-receipt, roughly 85% of a real audit is arithmetic and table lookups: does the amount
-match, is the receipt there, is this the same receipt twice, does this group of
-charges add up to just under an approval limit.
-
-So the AI budget goes on exactly one job, reading the PDF, and the checking is plain
-deterministic code. Same inputs, same output, every single time.
+PDF.js reads selectable text. Tesseract handles image-only receipts.
+The policy checks use arithmetic and table lookups to flag problems such as
+missing receipts, mismatched amounts, duplicates and possible split purchases.
 
 On the bundled sample set:
 
